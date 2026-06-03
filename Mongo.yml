@@ -1,0 +1,14 @@
+- name: Mongo installation
+  hosts: MongoDB
+  become: true
+  tasks:
+  - name: Install MongoDB
+    ansible.builtin.yum:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo
+
+  - name: Install MongoDB
+    ansible.builtin.dnf:
+      name: mongodb-org
+      state: present
+    when: ansible_os_family == "dnf"
